@@ -32,17 +32,26 @@
   </header>
 
   <div id="login-box">
-    <input id="user" placeholder="GD Username" />
+    <input id="user" placeholder="GD Username" autocapitalize="none" />
     <input id="pass" type="password" placeholder="GD Password" />
     <button onclick="loginGD()">Log in with Geometry Dash</button>
   </div>
 
   <div id="chat-list" style="display:none;"></div>
-  <div id="log">GDM v0.1.0 • Developer: asterixcool123</div>
+  <div id="log">GDM v0.1.1 • Developer: asterixcool123</div>
 
   <script>
     const BASE = "https://www.boomlings.com/database";
     let session = { accountID: "", gjp2: "" };
+
+    function getUdid() {
+      let id = localStorage.getItem("gdm_udid");
+      if (!id) {
+        id = crypto.randomUUID ? crypto.randomUUID() : "S15219876543210987654321";
+        localStorage.setItem("gdm_udid", id);
+      }
+      return id;
+    }
 
     async function sha1(str) {
       const buf = new TextEncoder().encode(str);
@@ -50,19 +59,34 @@
       return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    async function gdPost(endpoint, params) {
-      const body = new URLSearchParams({
+    async function gdPost(endpoint, params, secret = "Wmfd2893gb7") {
+      const payload = new URLSearchParams({
         gameVersion: "22",
         binaryVersion: "51",
         dvs: "2",
-        secret: "Wmfd2893gb7",
+        secret,
         ...params
       }).toString();
 
-      const res = await fetch(`${BASE}/${endpoint}`, {
+      const url = `${BASE}/${endpoint}`;
+      const capHttp = window.Capacitor?.Plugins?.CapacitorHttp;
+
+      if (capHttp) {
+        const res = await capHttp.post({
+          url,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": ""
+          },
+          data: payload
+        });
+        return typeof res.data === "string" ? res.data : String(res.data);
+      }
+
+      const res = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "" },
-        body
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload
       });
       return await res.text();
     }
@@ -71,20 +95,35 @@
       const userName = document.getElementById("user").value.trim();
       const pass = document.getElementById("pass").value;
       const log = document.getElementById("log");
+
+      if (!userName || !pass) {
+        log.textContent = "Enter both your GD username and password.";
+        return;
+      }
+
       log.textContent = "Hashing GJP2 & logging in...";
 
       try {
         const gjp2 = await sha1(pass + "mI29fmAnxgTs");
-        const raw = await gdPost("accounts/loginGJAccount.php", {
-          userName,
-          gjp2,
-          udid: "S1520123456789012345678901234567890"
-        });
+        const raw = await gdPost(
+          "accounts/loginGJAccount.php",
+          { userName, gjp2, udid: getUdid() },
+          "Wmfv3899gc9"
+        );
 
         if (raw.startsWith("-")) {
-          log.textContent = "Login failed (code: " + raw + ")";
+          const codes = {
+            "-1": "Generic error / invalid credentials or request format",
+            "-8": "Password too short (must be 6+ chars)",
+            "-9": "Username too short",
+            "-11": "Invalid credentials (wrong username or password)",
+            "-12": "Account disabled",
+            "-13": "Linked to different Steam account"
+          };
+          log.textContent = `Login failed (${raw}): ${codes[raw] || "Unknown GD error"}`;
           return;
         }
+
         const [accountID] = raw.split(",");
         session = { accountID, gjp2 };
         document.getElementById("status").textContent = "Online (" + accountID + ")";
@@ -92,7 +131,7 @@
         document.getElementById("chat-list").style.display = "flex";
         loadThreads();
       } catch (e) {
-        log.textContent = "Error: " + e.message;
+        log.textContent = "Network Error: " + e.message;
       }
     }
 
@@ -103,9 +142,9 @@
         gjp2: session.gjp2,
         page: "0"
       });
-      document.getElementById("log").textContent = "Raw threads: " + raw.slice(0, 120);
+      document.getElementById("log").textContent = "Raw threads: " + raw.slice(0, 140);
       if (!raw || raw.startsWith("-")) {
-        list.innerHTML = "<div class='thread'>No threads found or endpoint restricted.</div>";
+        list.innerHTML = "<div class='thread'>No threads found (code: " + raw + ").</div>";
         return;
       }
       const threads = raw.split("#")[0].split("|");

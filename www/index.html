@@ -5,44 +5,115 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>GDM — by asterixcool123</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, sans-serif; margin: 0; padding: 0; }
-    body { background: #111b21; color: #e9edef; height: 100vh; display: flex; flex-direction: column; }
-    header { background: #202c33; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; flex-direction: column; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
+    body { background: #111b21; color: #e9edef; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: #202c33; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a3942; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-title { font-size: 20px; font-weight: 700; color: #00a884; }
     .brand-dev { font-size: 11px; color: #8696a0; }
-    #status { font-size: 13px; color: #8696a0; }
-    #login-box, #chat-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    input, button { padding: 12px; border-radius: 8px; border: none; font-size: 16px; }
-    input { background: #2a3942; color: #fff; }
-    button { background: #00a884; color: #111b21; font-weight: 700; }
-    .thread { background: #202c33; padding: 14px; border-radius: 10px; border-bottom: 1px solid #2a3942; }
-    .thread-title { font-weight: 700; font-size: 16px; }
-    .thread-sub { color: #8696a0; font-size: 13px; margin-top: 4px; }
-    #log { font-size: 12px; color: #8696a0; padding: 12px; word-break: break-all; margin-top: auto; }
+    .back-btn { background: none; border: none; color: #00a884; font-size: 22px; font-weight: 700; padding: 0 6px 0 0; cursor: pointer; display: none; }
+    #status { font-size: 12px; color: #00a884; background: #111b21; padding: 4px 8px; border-radius: 12px; }
+
+    /* Login */
+    #login-box { padding: 24px 16px; display: flex; flex-direction: column; gap: 12px; }
+    input { background: #2a3942; color: #fff; padding: 12px 14px; border-radius: 10px; border: none; font-size: 15px; outline: none; }
+    .primary-btn { background: #00a884; color: #111b21; font-weight: 700; padding: 12px; border-radius: 10px; border: none; font-size: 16px; cursor: pointer; }
+
+    /* Filter Tabs */
+    #tabs { display: none; gap: 8px; padding: 10px 14px; background: #111b21; border-bottom: 1px solid #202c33; }
+    .tab { background: #202c33; color: #8696a0; border: none; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; }
+    .tab.active { background: #00a884; color: #111b21; }
+
+    /* Chat List */
+    #chat-list { flex: 1; overflow-y: auto; display: none; flex-direction: column; }
+    .chat-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #202c33; cursor: pointer; }
+    .chat-row:active { background: #202c33; }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; background: #005c4b; color: #e9edef; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; flex-shrink: 0; }
+    .avatar.dm { background: #2a3942; color: #00a884; }
+    .chat-info { flex: 1; min-width: 0; }
+    .chat-top { display: flex; justify-content: space-between; align-items: center; }
+    .chat-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-time { font-size: 11px; color: #8696a0; flex-shrink: 0; margin-left: 8px; }
+    .chat-sub { font-size: 13px; color: #8696a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+    .badge { font-size: 10px; background: #2a3942; color: #00a884; padding: 2px 6px; border-radius: 6px; margin-left: 6px; }
+    .load-more-btn { margin: 14px 16px; padding: 10px; background: #202c33; color: #00a884; border: 1px solid #2a3942; border-radius: 10px; font-weight: 600; font-size: 14px; }
+
+    /* Message View */
+    #chat-view { flex: 1; display: none; flex-direction: column; background: #0b141a; overflow: hidden; }
+    #messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 14px; line-height: 1.35; word-wrap: break-word; }
+    .msg.in { background: #202c33; align-self: flex-start; border-top-left-radius: 2px; }
+    .msg.out { background: #005c4b; align-self: flex-end; border-top-right-radius: 2px; }
+    .msg-sender { font-size: 11px; font-weight: 700; color: #00a884; margin-bottom: 2px; }
+    .msg-time { font-size: 10px; color: #8696a0; text-align: right; margin-top: 4px; }
+    #composer { background: #202c33; padding: 8px 10px; display: flex; gap: 8px; align-items: center; }
+    #msg-input { flex: 1; border-radius: 20px; padding: 10px 14px; }
+    #send-btn { background: #00a884; color: #111b21; border: none; width: 42px; height: 42px; border-radius: 50%; font-weight: 700; font-size: 18px; }
+
+    #log { font-size: 11px; color: #8696a0; padding: 6px 12px; background: #111b21; border-top: 1px solid #202c33; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <span class="brand-title">GDM</span>
-      <span class="brand-dev">by asterixcool123</span>
+      <button id="back-btn" class="back-btn" onclick="closeThread()">←</button>
+      <div>
+        <div id="header-title" class="brand-title">GDM</div>
+        <div id="header-sub" class="brand-dev">by asterixcool123</div>
+      </div>
     </div>
-    <span id="status">Offline</span>
+    <span id="status" onclick="refreshCurrent()">Offline</span>
   </header>
 
   <div id="login-box">
     <input id="user" placeholder="GD Username" autocapitalize="none" />
     <input id="pass" type="password" placeholder="GD Password" />
-    <button onclick="loginGD()">Log in with Geometry Dash</button>
+    <button class="primary-btn" onclick="loginGD()">Log in with Geometry Dash</button>
   </div>
 
-  <div id="chat-list" style="display:none;"></div>
-  <div id="log">GDM v0.1.1 • Developer: asterixcool123</div>
+  <div id="tabs">
+    <button class="tab active" onclick="setFilter('all', this)">All</button>
+    <button class="tab" onclick="setFilter('dm', this)">DMs</button>
+    <button class="tab" onclick="setFilter('gc', this)">Groups</button>
+    <button class="tab" style="margin-left:auto;" onclick="loadThreads(true)">↻ Refresh</button>
+  </div>
+
+  <div id="chat-list"></div>
+
+  <div id="chat-view">
+    <div id="messages"></div>
+    <div id="composer">
+      <input id="msg-input" placeholder="Message" onkeydown="if(event.key==='Enter') sendMsg()" />
+      <button id="send-btn" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <div id="log">GDM v0.3.1 • Developer: asterixcool123</div>
 
   <script>
     const BASE = "https://www.boomlings.com/database";
-    let session = { accountID: "", gjp2: "" };
+    let session = { accountID: "", userName: "", gjp2: "" };
+    let allThreads = [];
+    let nextPagePair = 0; // 0 loads pages 0 & 1 (40 threads), 2 loads pages 2 & 3, etc.
+    let currentFilter = "all";
+    let activeThread = null;
+    let pollTimer = null;
+
+    function b64Decode(str) {
+      if (!str) return "";
+      try {
+        const clean = str.replace(/-/g, "+").replace(/_/g, "/");
+        return decodeURIComponent(escape(atob(clean)));
+      } catch {
+        try { return atob(str); } catch { return str; }
+      }
+    }
+
+    function b64Encode(str) {
+      return btoa(unescape(encodeURIComponent(str)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_");
+    }
 
     function getUdid() {
       let id = localStorage.getItem("gdm_udid");
@@ -74,10 +145,7 @@
       if (capHttp) {
         const res = await capHttp.post({
           url,
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            "User-Agent": ""
-          },
+          headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "" },
           data: payload
         });
         return typeof res.data === "string" ? res.data : String(res.data);
@@ -101,54 +169,208 @@
         return;
       }
 
-      log.textContent = "Hashing GJP2 & logging in...";
-
+      log.textContent = "Logging in...";
       try {
         const gjp2 = await sha1(pass + "mI29fmAnxgTs");
-        const raw = await gdPost(
-          "accounts/loginGJAccount.php",
-          { userName, gjp2, udid: getUdid() },
-          "Wmfv3899gc9"
-        );
+        const raw = await gdPost("accounts/loginGJAccount.php", { userName, gjp2, udid: getUdid() }, "Wmfv3899gc9");
 
         if (raw.startsWith("-")) {
-          const codes = {
-            "-1": "Generic error / invalid credentials or request format",
-            "-8": "Password too short (must be 6+ chars)",
-            "-9": "Username too short",
-            "-11": "Invalid credentials (wrong username or password)",
-            "-12": "Account disabled",
-            "-13": "Linked to different Steam account"
-          };
-          log.textContent = `Login failed (${raw}): ${codes[raw] || "Unknown GD error"}`;
+          log.textContent = "Login failed (code: " + raw + ")";
           return;
         }
 
         const [accountID] = raw.split(",");
-        session = { accountID, gjp2 };
-        document.getElementById("status").textContent = "Online (" + accountID + ")";
+        session = { accountID, userName, gjp2 };
+        document.getElementById("status").textContent = "Online";
         document.getElementById("login-box").style.display = "none";
+        document.getElementById("tabs").style.display = "flex";
         document.getElementById("chat-list").style.display = "flex";
-        loadThreads();
+        loadThreads(true);
       } catch (e) {
         log.textContent = "Network Error: " + e.message;
       }
     }
 
-    async function loadThreads() {
-      const list = document.getElementById("chat-list");
+    function parseThread(rawStr) {
+      const p = rawStr.split(":");
+      const threadID = p[0];
+      const targetID = p[1];
+      const isDM = targetID && targetID !== "0";
+      const dmName = b64Decode(p[2]);
+      const gcName = b64Decode(p[3]);
+      const timeAgo = p[6] || "";
+      const members = p[7] || "2";
+      const ownerName = b64Decode(p[8]);
+      const desc = b64Decode(p[21]);
+
+      const title = isDM ? (dmName || `User #${targetID}`) : (gcName || `Group #${threadID}`);
+      const sub = isDM ? "Direct Message" : `${members} members${desc ? " • " + desc : ""}`;
+      return { threadID, isDM, title, sub, timeAgo, members, ownerName };
+    }
+
+    async function fetchThreadPage(pageNum) {
       const raw = await gdPost("getGJThreads.php", {
         accountID: session.accountID,
         gjp2: session.gjp2,
+        page: String(pageNum)
+      });
+      if (!raw || raw.startsWith("-")) return [];
+      return raw.split("#")[0].split("|").filter(Boolean).map(parseThread);
+    }
+
+    async function loadThreads(reset = true) {
+      if (reset) {
+        allThreads = [];
+        nextPagePair = 0;
+      }
+
+      const p1 = nextPagePair;
+      const p2 = nextPagePair + 1;
+      document.getElementById("log").textContent = `Syncing pages ${p1} & ${p2} (40 chats)...`;
+
+      const [batch1, batch2] = await Promise.all([
+        fetchThreadPage(p1),
+        fetchThreadPage(p2)
+      ]);
+
+      const seen = new Set(allThreads.map(t => t.threadID));
+      for (const t of [...batch1, ...batch2]) {
+        if (!seen.has(t.threadID)) {
+          seen.add(t.threadID);
+          allThreads.push(t);
+        }
+      }
+
+      nextPagePair += 2;
+      renderThreads();
+      document.getElementById("log").textContent = `Loaded ${allThreads.length} chats (pages 0–${nextPagePair - 1}) • by asterixcool123`;
+    }
+
+    function setFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderThreads();
+    }
+
+    function renderThreads() {
+      const list = document.getElementById("chat-list");
+      const filtered = allThreads.filter(t => {
+        if (currentFilter === "dm") return t.isDM;
+        if (currentFilter === "gc") return !t.isDM;
+        return true;
+      });
+
+      const rowsHtml = filtered.map(t => {
+        const letter = (t.title[0] || "?").toUpperCase();
+        return `
+          <div class="chat-row" onclick="openThread('${t.threadID}')">
+            <div class="avatar ${t.isDM ? "dm" : ""}">${letter}</div>
+            <div class="chat-info">
+              <div class="chat-top">
+                <div class="chat-name">${escapeHtml(t.title)}<span class="badge">${t.isDM ? "DM" : "GC"}</span></div>
+                <div class="chat-time">${escapeHtml(t.timeAgo)}</div>
+              </div>
+              <div class="chat-sub">${escapeHtml(t.sub)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.innerHTML = rowsHtml + `<button class="load-more-btn" onclick="loadThreads(false)">Load 40 More Chats</button>`;
+    }
+
+    function openThread(threadID) {
+      activeThread = allThreads.find(t => t.threadID === threadID);
+      if (!activeThread) return;
+
+      document.getElementById("back-btn").style.display = "block";
+      document.getElementById("header-title").textContent = activeThread.title;
+      document.getElementById("header-sub").textContent = activeThread.isDM ? "Direct Message" : `${activeThread.members} members`;
+      document.getElementById("tabs").style.display = "none";
+      document.getElementById("chat-list").style.display = "none";
+      document.getElementById("chat-view").style.display = "flex";
+
+      loadMessages();
+      clearInterval(pollTimer);
+      pollTimer = setInterval(loadMessages, 3500);
+    }
+
+    function closeThread() {
+      activeThread = null;
+      clearInterval(pollTimer);
+      document.getElementById("back-btn").style.display = "none";
+      document.getElementById("header-title").textContent = "GDM";
+      document.getElementById("header-sub").textContent = "by asterixcool123";
+      document.getElementById("chat-view").style.display = "none";
+      document.getElementById("tabs").style.display = "flex";
+      document.getElementById("chat-list").style.display = "flex";
+      loadThreads(true);
+    }
+
+    async function loadMessages() {
+      if (!activeThread) return;
+      const raw = await gdPost("getGJThreadMessages.php", {
+        accountID: session.accountID,
+        gjp2: session.gjp2,
+        threadID: activeThread.threadID,
         page: "0"
       });
-      document.getElementById("log").textContent = "Raw threads: " + raw.slice(0, 140);
+
+      const box = document.getElementById("messages");
       if (!raw || raw.startsWith("-")) {
-        list.innerHTML = "<div class='thread'>No threads found (code: " + raw + ").</div>";
+        document.getElementById("log").textContent = "Messages response: " + raw;
         return;
       }
-      const threads = raw.split("#")[0].split("|");
-      list.innerHTML = threads.map(t => `<div class="thread"><div class="thread-title">Thread</div><div class="thread-sub">${t}</div></div>`).join("");
+
+      const items = raw.split("#")[0].split("|").filter(Boolean).reverse();
+      box.innerHTML = items.map(item => {
+        const p = item.split(":");
+        const senderID = p[1];
+        const senderName = b64Decode(p[2]) || `User #${senderID}`;
+        const bodyText = b64Decode(p[3]);
+        const timeAgo = p[5] || "";
+        const isMine = senderID === session.accountID;
+
+        return `
+          <div class="msg ${isMine ? "out" : "in"}">
+            ${!isMine ? `<div class="msg-sender">${escapeHtml(senderName)}</div>` : ""}
+            <div>${escapeHtml(bodyText)}</div>
+            <div class="msg-time">${escapeHtml(timeAgo)}</div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendMsg() {
+      const input = document.getElementById("msg-input");
+      const text = input.value.trim();
+      if (!text || !activeThread) return;
+
+      input.value = "";
+      const token = (BigInt(Math.floor(Date.now() / 1000)) << 20n).toString();
+      const raw = await gdPost("sendGJThreadMessage.php", {
+        accountID: session.accountID,
+        gjp2: session.gjp2,
+        threadID: activeThread.threadID,
+        body: b64Encode(text),
+        token
+      });
+
+      document.getElementById("log").textContent = "Send status: " + raw;
+      loadMessages();
+    }
+
+    function refreshCurrent() {
+      if (activeThread) loadMessages();
+      else if (session.accountID) loadThreads(true);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
   </script>
 </body>

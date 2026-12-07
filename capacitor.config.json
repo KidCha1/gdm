@@ -1,0 +1,10 @@
+{
+  "appId": "com.asterixcool123.gdm",
+  "appName": "GDM",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

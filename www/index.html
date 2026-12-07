@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>GDM — by asterixcool123</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; margin: 0; padding: 0; }
+    body { background: #111b21; color: #e9edef; height: 100vh; display: flex; flex-direction: column; }
+    header { background: #202c33; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; flex-direction: column; }
+    .brand-title { font-size: 20px; font-weight: 700; color: #00a884; }
+    .brand-dev { font-size: 11px; color: #8696a0; }
+    #status { font-size: 13px; color: #8696a0; }
+    #login-box, #chat-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    input, button { padding: 12px; border-radius: 8px; border: none; font-size: 16px; }
+    input { background: #2a3942; color: #fff; }
+    button { background: #00a884; color: #111b21; font-weight: 700; }
+    .thread { background: #202c33; padding: 14px; border-radius: 10px; border-bottom: 1px solid #2a3942; }
+    .thread-title { font-weight: 700; font-size: 16px; }
+    .thread-sub { color: #8696a0; font-size: 13px; margin-top: 4px; }
+    #log { font-size: 12px; color: #8696a0; padding: 12px; word-break: break-all; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-title">GDM</span>
+      <span class="brand-dev">by asterixcool123</span>
+    </div>
+    <span id="status">Offline</span>
+  </header>
+
+  <div id="login-box">
+    <input id="user" placeholder="GD Username" />
+    <input id="pass" type="password" placeholder="GD Password" />
+    <button onclick="loginGD()">Log in with Geometry Dash</button>
+  </div>
+
+  <div id="chat-list" style="display:none;"></div>
+  <div id="log">GDM v0.1.0 • Developer: asterixcool123</div>
+
+  <script>
+    const BASE = "https://www.boomlings.com/database";
+    let session = { accountID: "", gjp2: "" };
+
+    async function sha1(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest("SHA-1", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function gdPost(endpoint, params) {
+      const body = new URLSearchParams({
+        gameVersion: "22",
+        binaryVersion: "51",
+        dvs: "2",
+        secret: "Wmfd2893gb7",
+        ...params
+      }).toString();
+
+      const res = await fetch(`${BASE}/${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "" },
+        body
+      });
+      return await res.text();
+    }
+
+    async function loginGD() {
+      const userName = document.getElementById("user").value.trim();
+      const pass = document.getElementById("pass").value;
+      const log = document.getElementById("log");
+      log.textContent = "Hashing GJP2 & logging in...";
+
+      try {
+        const gjp2 = await sha1(pass + "mI29fmAnxgTs");
+        const raw = await gdPost("accounts/loginGJAccount.php", {
+          userName,
+          gjp2,
+          udid: "S1520123456789012345678901234567890"
+        });
+
+        if (raw.startsWith("-")) {
+          log.textContent = "Login failed (code: " + raw + ")";
+          return;
+        }
+        const [accountID] = raw.split(",");
+        session = { accountID, gjp2 };
+        document.getElementById("status").textContent = "Online (" + accountID + ")";
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("chat-list").style.display = "flex";
+        loadThreads();
+      } catch (e) {
+        log.textContent = "Error: " + e.message;
+      }
+    }
+
+    async function loadThreads() {
+      const list = document.getElementById("chat-list");
+      const raw = await gdPost("getGJThreads.php", {
+        accountID: session.accountID,
+        gjp2: session.gjp2,
+        page: "0"
+      });
+      document.getElementById("log").textContent = "Raw threads: " + raw.slice(0, 120);
+      if (!raw || raw.startsWith("-")) {
+        list.innerHTML = "<div class='thread'>No threads found or endpoint restricted.</div>";
+        return;
+      }
+      const threads = raw.split("#")[0].split("|");
+      list.innerHTML = threads.map(t => `<div class="thread"><div class="thread-title">Thread</div><div class="thread-sub">${t}</div></div>`).join("");
+    }
+  </script>
+</body>
+</html>

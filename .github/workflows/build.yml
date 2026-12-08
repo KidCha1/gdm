@@ -1,4 +1,4 @@
-name: Build GDM Android APK
+name: Build GDM Desktop (Windows)
 
 on:
   push:
@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-apk:
-    runs-on: ubuntu-latest
+  build-windows:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -15,28 +15,13 @@ jobs:
         with:
           node-version: 20
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Accept Android SDK Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
-      - name: Install Capacitor & Generate Android Project
+      - name: Install & Build Windows EXE
         run: |
           npm install
-          npx cap add android
-          npx cap sync android
+          npm run dist:win
 
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK Artifact
+      - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
         with:
-          name: GDM-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: GDM-Windows-EXE
+          path: dist/*.exe

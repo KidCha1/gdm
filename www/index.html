@@ -23,7 +23,7 @@
     input { background: #2a3942; color: #fff; padding: 12px 14px; border-radius: 10px; border: none; font-size: 15px; outline: none; width: 100%; }
     .primary-btn { background: #00a884; color: #111b21; font-weight: 700; padding: 12px; border-radius: 10px; border: none; font-size: 16px; cursor: pointer; width: 100%; }
 
-    /* Main Workspace (Responsive Mobile + Desktop Two-Pane) */
+    /* Workspace */
     #workspace { flex: 1; display: none; overflow: hidden; }
     #sidebar { display: flex; flex-direction: column; width: 100%; height: 100%; background: #111b21; }
 
@@ -32,12 +32,10 @@
     .tab { background: #202c33; color: #8696a0; border: none; padding: 6px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .tab.active { background: #00a884; color: #111b21; }
 
-    /* Chat List */
+    /* Chat List (No PFPs or Initials) */
     #chat-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
-    .chat-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #202c33; cursor: pointer; }
+    .chat-row { display: flex; align-items: center; padding: 13px 16px; border-bottom: 1px solid #202c33; cursor: pointer; }
     .chat-row:hover, .chat-row.selected { background: #202c33; }
-    .avatar { width: 46px; height: 46px; border-radius: 50%; background: #005c4b; color: #e9edef; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; flex-shrink: 0; overflow: hidden; }
-    .avatar.dm { background: #2a3942; }
     .chat-info { flex: 1; min-width: 0; }
     .chat-top { display: flex; justify-content: space-between; align-items: center; }
     .chat-name { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -49,22 +47,23 @@
     /* Message View */
     #chat-view { flex: 1; display: none; flex-direction: column; background: #0b141a; overflow: hidden; position: relative; height: 100%; }
     #desktop-chat-bar { display: none; background: #202c33; padding: 10px 16px; border-bottom: 1px solid #2a3942; justify-content: space-between; align-items: center; cursor: pointer; }
-    #messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .msg-row { display: flex; align-items: flex-start; gap: 8px; max-width: 88%; }
-    .msg-row.out { align-self: flex-end; flex-direction: row-reverse; }
+    #messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg-row { display: flex; flex-direction: column; max-width: 86%; }
+    .msg-row.out { align-self: flex-end; }
     .msg-row.in { align-self: flex-start; }
-    .msg-mini-icon { width: 32px; height: 32px; border-radius: 8px; background: #202c33; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .msg-sys { align-self: center; background: #182229; color: #8696a0; font-size: 11px; padding: 4px 12px; border-radius: 12px; text-align: center; }
 
     .msg { padding: 8px 12px; border-radius: 10px; font-size: 14px; line-height: 1.4; word-wrap: break-word; min-width: 110px; }
     .msg.in { background: #202c33; border-top-left-radius: 2px; }
     .msg.out { background: #005c4b; border-top-right-radius: 2px; }
-    .msg-sender { font-size: 12px; font-weight: 700; color: #53bdeb; margin-bottom: 3px; }
-    .msg.out .msg-sender { color: #80f5d8; }
+    .msg-sender { font-size: 12px; font-weight: 700; color: #53bdeb; margin-bottom: 3px; cursor: pointer; display: inline-block; }
+    .msg-sender:hover { text-decoration: underline; }
+    .msg.out .msg-sender { color: #80f5d8; cursor: default; text-decoration: none; }
     .msg-body { color: #e9edef; white-space: pre-wrap; }
     .msg-time { font-size: 10px; color: #a3b3bc; text-align: right; margin-top: 4px; }
 
     /* Level Preview Card (Triggered by I_<levelid>) */
-    .level-card { margin-top: 8px; background: rgba(11, 20, 26, 0.82); border-left: 3px solid #00a884; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .level-card { margin-top: 8px; background: rgba(11, 20, 26, 0.88); border-left: 3px solid #00a884; border-radius: 8px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; }
     .level-card.featured { border-left-color: #ffd700; }
     .level-card.epic { border-left-color: #ff6b00; }
     .level-card.legendary { border-left-color: #ff2a85; }
@@ -74,9 +73,11 @@
     .level-tier { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: #2a3942; color: #ffd700; text-transform: uppercase; }
     .level-author { font-size: 11px; color: #8696a0; }
     .level-stats { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #d1d7db; margin-top: 2px; }
-    .level-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .level-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-top: 5px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08); }
     .level-id-tag { font-size: 11px; color: #8696a0; font-family: monospace; }
-    .small-btn { background: #00a884; color: #111b21; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-row { display: flex; gap: 6px; }
+    .small-btn { background: #00a884; color: #111b21; border: none; border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .small-btn.secondary { background: #2a3942; color: #e9edef; }
     .small-btn:disabled { background: #2a3942; color: #8696a0; }
 
     /* GD Emoji Pill & Drawer */
@@ -100,10 +101,12 @@
     .section-label { font-size: 11px; color: #8696a0; font-weight: 700; letter-spacing: 0.5px; margin-top: 4px; }
     .list-box { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; }
     .member-row { background: #2a3942; padding: 8px 12px; border-radius: 8px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .user-link { color: #53bdeb; font-weight: 600; cursor: pointer; }
+    .user-link:hover { text-decoration: underline; }
 
     #log { font-size: 11px; color: #8696a0; padding: 6px 12px; background: #111b21; border-top: 1px solid #202c33; flex-shrink: 0; }
 
-    /* Desktop Split-Screen (Electron / Wide Screens) */
+    /* Desktop Split-Screen */
     @media (min-width: 768px) {
       #sidebar { width: 350px; border-right: 1px solid #2a3942; flex-shrink: 0; }
       #chat-view { display: flex !important; flex: 1; }
@@ -175,7 +178,7 @@
         <button class="close-modal" onclick="closeModal('members-modal')">✕</button>
       </div>
       <div id="gc-desc"></div>
-      <div class="section-label">CURRENT MEMBERS</div>
+      <div class="section-label">CURRENT MEMBERS (TAP NAME FOR GDBROWSER)</div>
       <div id="members-list" class="list-box">Loading members...</div>
       <div class="section-label">ADD YOUR GD FRIENDS TO THIS GC</div>
       <div id="friends-invite-list" class="list-box">Loading friends list...</div>
@@ -196,7 +199,7 @@
     </div>
   </div>
 
-  <div id="log">GDM v0.7.0 • Developer: asterixcool123</div>
+  <div id="log">GDM v0.8.0 • Developer: asterixcool123</div>
 
   <script>
     const BASE = "https://www.boomlings.com/database";
@@ -208,20 +211,11 @@
     let activeThread = null;
     let pollTimer = null;
 
-    const userIconCache = JSON.parse(localStorage.getItem("gdm_icon_cache") || "{}");
+    // Cache of accountID -> real player username
+    const userNameCache = JSON.parse(localStorage.getItem("gdm_username_cache") || "{}");
     const levelCache = JSON.parse(localStorage.getItem("gdm_level_cache") || "{}");
-    const pendingIcons = new Set();
+    const pendingUsers = new Set();
     const pendingLevels = new Set();
-
-    const GD_COLORS = [
-      "#7dff00", "#00ff00", "#00ff7d", "#00ffff", "#007dff", "#0000ff", "#7d00ff", "#ff00ff",
-      "#ff007d", "#ff0000", "#ff7d00", "#ffff00", "#ffffff", "#b900ff", "#ffb900", "#000000",
-      "#00c8ff", "#afafaf", "#5a5a5a", "#ff7d7d", "#00af4b", "#007d7d", "#004baf", "#4b00af",
-      "#7d007d", "#af004b", "#af4b00", "#afaf00", "#4baf00", "#ff4b00", "#963200", "#966400",
-      "#649600", "#009600", "#009664", "#006496", "#000096", "#640096", "#960064", "#960000",
-      "#00ffaf", "#ffafaf", "#ffaf7d", "#ffff7d", "#afff7d", "#7dffff", "#7dafff", "#af7dff",
-      "#ff7dff", "#ff7daf", "#ffd27d", "#d2ff7d", "#7dffd2", "#7dd2ff", "#d27dff", "#ff7dd2"
-    ];
 
     const GD_EMOJIS = {
       moyai: "🗿", eyes: "👀", skull: "💀", fire: "🔥", sob: "😭",
@@ -232,27 +226,57 @@
       insanedemon: "💀", extremedemon: "🔥"
     };
 
-    function buildCubeSvg(accountID, name, size = 32) {
-      const info = userIconCache[accountID];
-      const c1 = info ? (GD_COLORS[Number(info.col1)] || "#00ff7d") : "#00a884";
-      const c2 = info ? (GD_COLORS[Number(info.col2)] || "#00ffff") : "#005c4b";
-      const iconNum = info ? Number(info.icon || 1) : ((Number(accountID) || 1) % 20) + 1;
-      const eyeOffset = (iconNum % 3) * 1.5;
-
-      return `
-        <svg width="${size}" height="${size}" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="32" height="32" rx="5" fill="${c1}" stroke="#0b141a" stroke-width="2.5"/>
-          <rect x="6" y="6" width="24" height="24" rx="2" fill="none" stroke="${c2}" stroke-width="2.5"/>
-          <rect x="${8 + eyeOffset}" y="11" width="6" height="6" rx="1" fill="${c2}" stroke="#0b141a" stroke-width="1.2"/>
-          <rect x="${21 - eyeOffset}" y="11" width="6" height="6" rx="1" fill="${c2}" stroke="#0b141a" stroke-width="1.2"/>
-          <rect x="9" y="22" width="18" height="4.5" rx="1.5" fill="${c2}" stroke="#0b141a" stroke-width="1.2"/>
-        </svg>
-      `;
+    function openExternalUrl(url) {
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    async function fetchUserIcon(accountID) {
-      if (!accountID || accountID === "0" || userIconCache[accountID] || pendingIcons.has(accountID)) return;
-      pendingIcons.add(accountID);
+    function openPlayerProfile(playerName) {
+      if (!playerName || playerName.startsWith("Player #")) return;
+      openExternalUrl(`https://gdbrowser.com/u/${encodeURIComponent(playerName)}`);
+    }
+
+    function openInWebDashers(levelID, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(levelID).catch(() => {});
+      }
+      if (btn) {
+        btn.textContent = "ID Copied! Opening...";
+        setTimeout(() => { btn.textContent = "Play on Web Dashers"; }, 2000);
+      }
+      document.getElementById("log").textContent = `Copied Level ID ${levelID} — paste in Web Dashers search!`;
+      openExternalUrl(`https://web-dashers.github.io/?level=${encodeURIComponent(levelID)}`);
+    }
+
+    // Event delegation so buttons inside polling messages always work reliably
+    document.addEventListener("click", (e) => {
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+
+      const action = actionBtn.getAttribute("data-action");
+      const val = actionBtn.getAttribute("data-val");
+
+      if (action === "profile") {
+        openPlayerProfile(val);
+      } else if (action === "copy-id") {
+        if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+        actionBtn.textContent = "Copied!";
+        setTimeout(() => { actionBtn.textContent = "Copy ID"; }, 1500);
+      } else if (action === "web-dashers") {
+        openInWebDashers(val, actionBtn);
+      }
+    });
+
+    function cacheUsername(accountID, name) {
+      if (!accountID || accountID === "0" || !name || /^\d+$/.test(name)) return;
+      if (userNameCache[accountID] !== name) {
+        userNameCache[accountID] = name;
+        localStorage.setItem("gdm_username_cache", JSON.stringify(userNameCache));
+      }
+    }
+
+    async function resolveUserName(accountID) {
+      if (!accountID || accountID === "0" || userNameCache[accountID] || pendingUsers.has(accountID)) return;
+      pendingUsers.add(accountID);
       try {
         const raw = await gdPost("getGJUserInfo20.php", {
           accountID: session.accountID,
@@ -261,18 +285,13 @@
         });
         if (raw && !raw.startsWith("-")) {
           const kv = parseKv(raw.split("#")[0]);
-          userIconCache[accountID] = {
-            name: kv["1"] || "",
-            icon: kv["21"] || "1",
-            col1: kv["10"] || "0",
-            col2: kv["11"] || "3"
-          };
-          localStorage.setItem("gdm_icon_cache", JSON.stringify(userIconCache));
-          if (activeThread) loadMessages(true);
-          renderThreads();
+          if (kv["1"]) {
+            cacheUsername(accountID, kv["1"]);
+            if (activeThread) loadMessages(true);
+          }
         }
       } catch {}
-      pendingIcons.delete(accountID);
+      pendingUsers.delete(accountID);
     }
 
     function switchAuthMode(mode) {
@@ -342,11 +361,11 @@
 
         const [accountID] = raw.split(",");
         session = { accountID, userName, gjp2 };
+        cacheUsername(accountID, userName);
         document.getElementById("status").textContent = "Online";
         document.getElementById("auth-box").style.display = "none";
         document.getElementById("workspace").style.display = "flex";
         initEmojiDrawer();
-        fetchUserIcon(accountID);
         loadThreads(true);
       } catch (e) {
         log.textContent = "Network Error: " + e.message;
@@ -389,13 +408,14 @@
       const kv = parseKv(firstUser);
       const toAccountID = kv["16"];
       const foundName = kv["1"] || targetName;
+      cacheUsername(toAccountID, foundName);
 
       if (!toAccountID) {
         statusEl.textContent = "Could not resolve player Account ID.";
         return;
       }
 
-      statusEl.textContent = `Sending friend request to ${foundName} (#${toAccountID})...`;
+      statusEl.textContent = `Sending friend request to ${foundName}...`;
       const reqRaw = await gdPost("uploadFriendRequest20.php", {
         accountID: session.accountID,
         gjp2: session.gjp2,
@@ -529,17 +549,14 @@
             </div>
             <div class="level-actions">
               <span class="level-id-tag">ID: ${info.id}</span>
-              <button class="small-btn" onclick="copyLevelId('${info.id}', this)">Copy ID</button>
+              <div class="btn-row">
+                <button type="button" class="small-btn secondary" data-action="copy-id" data-val="${info.id}">Copy ID</button>
+                <button type="button" class="small-btn" data-action="web-dashers" data-val="${info.id}">Play on Web Dashers</button>
+              </div>
             </div>
           </div>
         `;
       }).join("");
-    }
-
-    function copyLevelId(id, btn) {
-      navigator.clipboard?.writeText(id);
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = "Copy ID", 1500);
     }
 
     function initEmojiDrawer() {
@@ -638,13 +655,16 @@
       const timeAgo = p[6] || "";
       const members = p[7] || "2";
       const ownerName = b64Decode(p[8]);
+      const ownerAccID = p[5] || "";
       const desc = b64Decode(p[21]);
-      const iconTag = (p[22] || "").toLowerCase();
       const timestamp = Number(p[23]) || 0;
 
-      const title = isDM ? (dmName || `User #${targetID}`) : (gcName || `Group #${threadID}`);
+      if (isDM && targetID && dmName) cacheUsername(targetID, dmName);
+      if (ownerAccID && ownerName) cacheUsername(ownerAccID, ownerName);
+
+      const title = isDM ? (dmName || userNameCache[targetID] || "Direct Message") : (gcName || `Group #${threadID}`);
       const sub = isDM ? "Direct Message" : `${members} members • Tap header for info & invites`;
-      return { threadID, targetID, isDM, title, sub, timeAgo, members, ownerName, desc, iconTag, timestamp };
+      return { threadID, targetID, isDM, title, sub, timeAgo, members, ownerName, desc, timestamp };
     }
 
     async function fetchThreadPage(pageNum) {
@@ -677,7 +697,6 @@
         if (!seen.has(t.threadID)) {
           seen.add(t.threadID);
           allThreads.push(t);
-          if (t.isDM && t.targetID) fetchUserIcon(t.targetID);
         }
       }
 
@@ -703,17 +722,9 @@
       });
 
       const rowsHtml = filtered.map(t => {
-        let avatarContent = (t.title[0] || "?").toUpperCase();
-        if (t.isDM) {
-          avatarContent = buildCubeSvg(t.targetID, t.title, 34);
-        } else if (GD_EMOJIS[t.iconTag]) {
-          avatarContent = GD_EMOJIS[t.iconTag];
-        }
-
         const isSelected = activeThread && activeThread.threadID === t.threadID;
         return `
           <div class="chat-row ${isSelected ? "selected" : ""}" onclick="openThread('${t.threadID}')">
-            <div class="avatar ${t.isDM ? "dm" : ""}">${avatarContent}</div>
             <div class="chat-info">
               <div class="chat-top">
                 <div class="chat-name">${escapeHtml(t.title)}<span class="badge">${t.isDM ? "DM" : "GC"}</span></div>
@@ -728,7 +739,23 @@
       list.innerHTML = rowsHtml + `<button class="load-more-btn" onclick="loadThreads(false)">Load 40 More Chats</button>`;
     }
 
-    function openThread(threadID) {
+    async function preloadThreadMembers(threadID) {
+      try {
+        const raw = await gdPost("getGJThreadMembers.php", {
+          accountID: session.accountID,
+          gjp2: session.gjp2,
+          threadID,
+          page: "0"
+        });
+        if (!raw || raw.startsWith("-")) return;
+        raw.split("#")[0].split("|").filter(Boolean).forEach(entry => {
+          const kv = parseKv(entry);
+          if (kv["1"] && kv["16"]) cacheUsername(kv["16"], kv["1"]);
+        });
+      } catch {}
+    }
+
+    async function openThread(threadID) {
       activeThread = allThreads.find(t => t.threadID === threadID);
       if (!activeThread) return;
 
@@ -737,19 +764,22 @@
         document.getElementById("back-btn").style.display = "block";
         document.getElementById("header-title").textContent = activeThread.title;
         document.getElementById("header-sub").textContent = activeThread.isDM
-          ? "Direct Message"
+          ? "Direct Message • Tap to view GDBrowser"
           : `${activeThread.members} members • Tap header for info & invites`;
         document.getElementById("sidebar").style.display = "none";
         document.getElementById("chat-view").style.display = "flex";
       } else {
         document.getElementById("desk-title").textContent = activeThread.title;
         document.getElementById("desk-sub").textContent = activeThread.isDM
-          ? "Direct Message"
+          ? "Direct Message • Click to open GDBrowser"
           : `${activeThread.members} members • Click here for Group Info & Invites`;
         renderThreads();
       }
 
       document.getElementById("emoji-drawer").style.display = "none";
+      if (!activeThread.isDM) {
+        await preloadThreadMembers(activeThread.threadID);
+      }
       loadMessages();
       clearInterval(pollTimer);
       pollTimer = setInterval(loadMessages, 3500);
@@ -766,23 +796,32 @@
       loadThreads(true);
     }
 
-    function parseMessageItem(item) {
-      const p = item.split(":");
-      if (p[0] === "1" && p.includes("4") && p.length > 7) {
-        const kv = parseKv(item);
-        return {
-          senderID: kv["2"] || "",
-          senderName: kv["3"] || `User #${kv["2"] || "?"}`,
-          bodyText: b64Decode(kv["4"] || ""),
-          timeAgo: kv["5"] || ""
-        };
-      }
-      return {
-        senderID: p[1] || "",
-        bodyText: b64Decode(p[2] || ""),
-        senderName: p[3] || `User #${p[1] || "?"}`,
-        timeAgo: p[5] || ""
+    function formatUnixTime(ts) {
+      const num = Number(ts);
+      if (!num || num < 1000000000) return String(ts || "");
+      const d = new Date(num * 1000);
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatSystemMessage(rawContent) {
+      const parts = rawContent.split(",");
+      const type = parts[0];
+      const u1 = parts[2] || "Someone";
+      const u2 = parts[4] || "someone";
+      const map = {
+        "1": `${u1} added ${u2}`,
+        "2": `${u2} joined the group`,
+        "3": `${u1} left the group`,
+        "4": `${u1} kicked ${u2}`,
+        "5": `${u2} is now the group owner`,
+        "6": `${u1} invited ${u2}`,
+        "7": `${u1} updated the group description`,
+        "8": `${u1} renamed the group`,
+        "9": `${u1} started the conversation`,
+        "10": `${u1} started the conversation`,
+        "11": `Conversation closed`
       };
+      return map[type] || rawContent;
     }
 
     let lastRawMessages = "";
@@ -807,12 +846,16 @@
 
       if (!raw) return;
 
+      // Parse user map from sections[1] (userID:userName:accountID or accountID:userName)
       const sections = raw.split("#");
-      const userMap = {};
       if (sections[1]) {
-        sections[1].split("|").forEach(u => {
+        sections[1].split("|").filter(Boolean).forEach(u => {
           const up = u.split(":");
-          if (up[0] && up[1]) userMap[up[0]] = up[1];
+          if (up[1] && up[2]) {
+            cacheUsername(up[2], up[1]);
+          } else if (up[0] && up[1]) {
+            cacheUsername(up[0], up[1]);
+          }
         });
       }
 
@@ -820,22 +863,41 @@
       const items = sections[0].split("|").filter(Boolean);
 
       box.innerHTML = items.map(item => {
-        const m = parseMessageItem(item);
-        const resolvedName = userMap[m.senderID] || m.senderName;
-        const isMine = m.senderID === session.accountID;
-        fetchUserIcon(m.senderID);
+        const p = item.split(":");
+        // Server Thread Message format: msgID : senderAccountID : base64Content : unixTimestamp : isDeleted
+        const senderID = p[1] || "";
+        const decodedBody = b64Decode(p[2] || "");
+        const timeStr = formatUnixTime(p[3] || "");
 
-        const cubeAvatar = buildCubeSvg(m.senderID, resolvedName, 30);
-        const levelCardsHtml = extractLevelCards(m.bodyText);
+        // System message (senderAccountID === "0")
+        if (senderID === "0") {
+          return `<div class="msg-sys">${escapeHtml(formatSystemMessage(decodedBody))}</div>`;
+        }
+
+        const isMine = senderID === session.accountID;
+        let resolvedName = userNameCache[senderID];
+        if (!resolvedName && activeThread.isDM && senderID === activeThread.targetID) {
+          resolvedName = activeThread.title;
+          cacheUsername(senderID, resolvedName);
+        }
+        if (!resolvedName) {
+          resolveUserName(senderID);
+          resolvedName = "Loading user...";
+        }
+
+        const levelCardsHtml = extractLevelCards(decodedBody);
+        const safeName = escapeHtml(resolvedName);
 
         return `
           <div class="msg-row ${isMine ? "out" : "in"}">
-            <div class="msg-mini-icon">${cubeAvatar}</div>
             <div class="msg ${isMine ? "out" : "in"}">
-              <div class="msg-sender">${escapeHtml(isMine ? session.userName + " (You)" : resolvedName)}</div>
-              <div class="msg-body">${renderTextWithEmojis(m.bodyText)}</div>
+              ${isMine
+                ? `<div class="msg-sender">${escapeHtml(session.userName)} (You)</div>`
+                : `<div class="msg-sender" data-action="profile" data-val="${safeName}">${safeName} ↗</div>`
+              }
+              <div class="msg-body">${renderTextWithEmojis(decodedBody)}</div>
               ${levelCardsHtml}
-              <div class="msg-time">${escapeHtml(m.timeAgo)}</div>
+              <div class="msg-time">${escapeHtml(timeStr)}</div>
             </div>
           </div>
         `;
@@ -843,7 +905,12 @@
     }
 
     async function openMembersModal() {
-      if (!activeThread || activeThread.isDM) return;
+      if (!activeThread) return;
+      if (activeThread.isDM) {
+        openPlayerProfile(activeThread.title);
+        return;
+      }
+
       document.getElementById("members-modal").style.display = "flex";
       document.getElementById("modal-gc-name").textContent = activeThread.title;
       document.getElementById("gc-desc").textContent = activeThread.desc || "No group rules/description set.";
@@ -869,28 +936,20 @@
       const memberIds = new Set();
 
       if (!membersRaw || membersRaw.startsWith("-")) {
-        listEl.innerHTML = `<div class="member-row">Creator: ${escapeHtml(activeThread.ownerName)} (Code ${membersRaw})</div>`;
+        listEl.innerHTML = `<div class="member-row"><span class="user-link" data-action="profile" data-val="${escapeHtml(activeThread.ownerName)}">${escapeHtml(activeThread.ownerName)} ↗</span></div>`;
       } else {
         const members = membersRaw.split("#")[0].split("|").filter(Boolean).map(entry => {
-          const p = entry.split(":");
-          if (p[0] === "1") {
-            const kv = parseKv(entry);
-            return { name: kv["1"] || "Unknown", accID: kv["16"] || kv["2"] || "" };
-          }
-          return { name: p[1] || p[0], accID: p[0] || "" };
+          const kv = parseKv(entry);
+          const name = kv["1"] || "Unknown";
+          const accID = kv["16"] || kv["2"] || "";
+          cacheUsername(accID, name);
+          return { name, accID };
         });
 
-        members.forEach(m => {
-          memberIds.add(m.accID);
-          fetchUserIcon(m.accID);
-        });
+        members.forEach(m => memberIds.add(m.accID));
         listEl.innerHTML = members.map(m => `
           <div class="member-row">
-            <span style="display:flex;align-items:center;gap:8px;">
-              ${buildCubeSvg(m.accID, m.name, 22)}
-              ${escapeHtml(m.name)}
-            </span>
-            <span style="color:#8696a0;font-size:12px;">#${escapeHtml(m.accID)}</span>
+            <span class="user-link" data-action="profile" data-val="${escapeHtml(m.name)}">${escapeHtml(m.name)} ↗</span>
           </div>
         `).join("");
       }
@@ -900,24 +959,21 @@
       } else {
         const friends = friendsRaw.split("#")[0].split("|").filter(Boolean).map(entry => {
           const kv = parseKv(entry);
-          return { name: kv["1"] || "Friend", accID: kv["16"] || "" };
+          const name = kv["1"] || "Friend";
+          const accID = kv["16"] || "";
+          cacheUsername(accID, name);
+          return { name, accID };
         }).filter(f => f.accID && !memberIds.has(f.accID));
 
         if (!friends.length) {
           inviteEl.innerHTML = `<div class="member-row" style="color:#8696a0;">All your friends are already in this GC!</div>`;
         } else {
-          inviteEl.innerHTML = friends.map(f => {
-            fetchUserIcon(f.accID);
-            return `
-              <div class="member-row">
-                <span style="display:flex;align-items:center;gap:8px;">
-                  ${buildCubeSvg(f.accID, f.name, 22)}
-                  ${escapeHtml(f.name)}
-                </span>
-                <button class="small-btn" onclick="inviteFriendToGC('${f.accID}', this)">+ Add</button>
-              </div>
-            `;
-          }).join("");
+          inviteEl.innerHTML = friends.map(f => `
+            <div class="member-row">
+              <span class="user-link" data-action="profile" data-val="${escapeHtml(f.name)}">${escapeHtml(f.name)} ↗</span>
+              <button type="button" class="small-btn" onclick="inviteFriendToGC('${f.accID}', this)">+ Add</button>
+            </div>
+          `).join("");
         }
       }
     }

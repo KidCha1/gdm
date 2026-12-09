@@ -1,35 +1,10 @@
 {
   "name": "gdm",
-  "version": "0.7.0",
-  "description": "GDM — WhatsApp-style Geometry Dash 2.209 client by asterixcool123",
-  "main": "main.js",
+  "version": "0.8.0",
   "private": true,
-  "scripts": {
-    "start": "electron .",
-    "dist:win": "electron-builder --win portable nsis"
-  },
   "dependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/cli": "^6.0.0",
-    "@capacitor/core": "^6.0.0"
-  },
-  "devDependencies": {
-    "electron": "^33.0.0",
-    "electron-builder": "^25.1.8"
-  },
-  "build": {
-    "appId": "com.asterixcool123.gdm.desktop",
-    "productName": "GDM",
-    "files": [
-      "main.js",
-      "preload.js",
-      "www/**/*"
-    ],
-    "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ]
-    }
+    "@capacitor/android": "^5.7.0",
+    "@capacitor/cli": "^5.7.0",
+    "@capacitor/core": "^5.7.0"
   }
 }

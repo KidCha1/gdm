@@ -23,9 +23,12 @@ jobs:
       - name: Accept Android SDK Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Install Capacitor & Generate Android Project
+      - name: Install & Build Capacitor 5 Android Project
         run: |
-          npm install --omit=dev
+          npm install
+          rm -f capacitor.config.json
+          npx cap init "GDM" "com.asterixcool123.gdm" --web-dir www
+          node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync("capacitor.config.json")); c.plugins={CapacitorHttp:{enabled:true}}; fs.writeFileSync("capacitor.config.json", JSON.stringify(c,null,2));'
           npx cap add android
           npx cap sync android
 

@@ -18,7 +18,7 @@ jobs:
       - name: Install & Build Windows EXE
         run: |
           npm install
-          npm run dist:win
+          npx electron-builder --win portable nsis --publish never
 
       - name: Upload Windows EXE
         uses: actions/upload-artifact@v4

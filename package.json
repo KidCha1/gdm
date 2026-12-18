@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win portable nsis --publish never"
+    "dist:win": "electron-builder --win portable nsis appx --publish never"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -23,7 +23,18 @@
     "win": {
       "target": [
         "nsis",
-        "portable"
+        "portable",
+        "appx"
+      ]
+    },
+    "appx": {
+      "identityName": "asterixcool123.GDM",
+      "publisher": "CN=C8333B3A-9164-4550-8102-769AAAC488FB",
+      "publisherDisplayName": "asterixcool123",
+      "displayName": "GDM",
+      "backgroundColor": "#111b21",
+      "languages": [
+        "en-US"
       ]
     }
   }
